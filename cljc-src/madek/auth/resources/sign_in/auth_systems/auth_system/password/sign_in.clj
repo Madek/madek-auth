@@ -35,7 +35,7 @@
                  email-or-login :email-or-login} :params
                 {password :password} :body
                 tx :tx :as request}]
-  (debug auth_system_id email-or-login password)
+  (debug auth_system_id email-or-login)
   (if-let [res (some-> email-or-login
                        auth-system-user-password-hash-query
                        (sql-format :inline true)
