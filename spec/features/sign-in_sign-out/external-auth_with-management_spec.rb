@@ -145,7 +145,13 @@ feature 'Sign in / sign out via ext auth with management', ci_group: :extauth do
   context 'Update account and sign-in' do
 
     before :each do
+      # the names must differ from the ones the login sets, whatever the seed
+      person = FactoryBot.create :person,
+        institutional_id: @institutional_id,
+        institution: @domain,
+        last_name: "Old#{@last_name}"
       @user = FactoryBot.create :user,
+        person: person,
         institutional_id: @institutional_id,
         institution: @domain
 
