@@ -19,7 +19,7 @@
                      str/join)])))
 
 (defn init [options]
-  (info "state init with options:" (str options))
+  (info "state init with options:" (str (select-keys options [:passwords-path])))
   (when (:passwords-path options)
     (reset! passwords* (-> (:passwords-path options) slurp yaml/parse))
     (info "passwords:" (hide-values @passwords*))))

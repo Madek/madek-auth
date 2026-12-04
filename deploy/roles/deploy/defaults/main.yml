@@ -1,3 +1,9 @@
 madek_auth_dir: /madek/server/auth
 madek_auth_user: madek-auth
 madek_auth_service_xmx: 256
+
+# TOTP second factor for password sign-in. The secret encrypts the stored
+# TOTP secrets; it must be the same on all instances sharing a database
+# (e.g. prod and the hosts restored from it). Enforcement needs the secret.
+madek_auth_totp_secret: ""
+madek_auth_totp_enforce_for_admins: false

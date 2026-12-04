@@ -1,3 +1,17 @@
+- name: TOTP enforcement requires a secret
+  assert:
+    that: madek_auth_totp_secret | length > 0
+    fail_msg: madek_auth_totp_enforce_for_admins is set but madek_auth_totp_secret is empty
+  when: madek_auth_totp_enforce_for_admins | bool
+
+- name: install TOTP environment (contains a secret)
+  template:
+    src: totp.env
+    dest: /etc/madek/auth-totp.env
+    owner: root
+    group: root
+    mode: 0600
+
 - name: install service from template
   template:
     src: madek-auth.service

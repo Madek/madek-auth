@@ -7,6 +7,7 @@
    [madek.auth.http.server :as http-server]
    [madek.auth.routing.main :as routing]
    [madek.auth.state :as state]
+   [madek.auth.totp :as totp]
    [madek.auth.utils.exit :as exit]
    [taoensso.timbre :refer [debug error info spy warn]]))
 
@@ -21,10 +22,13 @@
 
 (defn run [options]
   (def ^:dynamic options options)
-  (info "run with options:" (str (update options :db-password db/mask-secret)))
+  (info "run with options:" (str (-> options
+                                     (update :db-password db/mask-secret)
+                                     (update :totp-secret db/mask-secret))))
   (exit/init options)
   (.addShutdownHook (Runtime/getRuntime) (Thread. #(shutdown)))
   (state/init options)
+  (totp/init options)
   ;(init-shutdown options)
   (db/init options)
   (settings/init)
@@ -39,6 +43,7 @@
    exit/pid-file-options
    db/cli-options
    state/cli-options
+   totp/cli-options
    http-server/cli-options))
 
 (defn main-usage [options-summary & more]

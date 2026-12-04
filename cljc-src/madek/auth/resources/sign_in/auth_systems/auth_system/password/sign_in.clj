@@ -8,6 +8,7 @@
    [madek.auth.http.session :refer [create-user-session-response]]
    [madek.auth.resources.sign-in.auth-systems.sql :as auth-systems-sql]
    [madek.auth.routes :refer [path]]
+   [madek.auth.totp :as totp]
    [madek.auth.utils.core :refer [presence]]
    [next.jdbc :as jdbc]
    [taoensso.timbre :refer [debug error info spy warn]]
@@ -31,10 +32,7 @@
                 [:crypt password password-hash]]
                :password_matches]))
 
-(defn handler [{{auth_system_id :auth_system_id
-                 email-or-login :email-or-login} :params
-                {password :password} :body
-                tx :tx :as request}]
+(defn password-response [auth_system_id email-or-login password {tx :tx :as request}]
   (debug auth_system_id email-or-login)
   (if-let [res (some-> email-or-login
                        auth-system-user-password-hash-query
@@ -43,9 +41,21 @@
     (if (some-> (password-check-query password (:password_hash res))
                 (sql-format :inline false)
                 (#(jdbc/execute-one! tx %)) :password_matches)
-      (create-user-session-response res request)
+      (if (totp/required? (:user_id res) tx)
+        (totp/second-factor-response res tx)
+        (create-user-session-response res request))
       {:status 401 :body {:message "Password mismatch"}})
     {:status 401 :body {:message "Password authentication is not available"}}))
+
+;; Two steps when a second factor is required: the password, then the code
+;; together with the pending sign-in token the first step returned.
+(defn handler [{{auth_system_id :auth_system_id
+                 email-or-login :email-or-login} :params
+                {password :password token :token code :code} :body
+                :as request}]
+  (if token
+    (totp/code-response token code request)
+    (password-response auth_system_id email-or-login password request)))
 
 ;;; debug ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;(debug-ns *ns*)

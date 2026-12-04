@@ -43,6 +43,31 @@
    :step3-submit-label ["Anmelden"
                         "Log in"]
 
+   :totp-title ["Bestätigungscode"
+                "Verification code"]
+   :totp-code-label ["6-stelliger Code aus der Authenticator-App"
+                     "6-digit code from the authenticator app"]
+   :totp-submit-label ["Bestätigen"
+                       "Confirm"]
+   :totp-message-code-required ["Code fehlt"
+                                "Code missing"]
+   :totp-message-code-mismatch ["Falscher Code, bitte erneut versuchen"
+                                "Wrong code, please try again"]
+   :totp-message-locked ["Zu viele falsche Codes. Bitte in 15 Minuten erneut versuchen."
+                         "Too many wrong codes. Please try again in 15 minutes."]
+   :totp-message-expired ["Die Anmeldung ist abgelaufen, bitte neu anmelden"
+                          "The sign-in has expired, please sign in again"]
+   :totp-setup-title ["Zweiten Faktor einrichten"
+                      "Set up second factor"]
+   :totp-setup-instructions ["Für Ihr Konto ist ein zweiter Faktor erforderlich. Scannen Sie den QR-Code mit einer Authenticator-App (z. B. Microsoft Authenticator, Google Authenticator) oder geben Sie den Schlüssel manuell ein. Bestätigen Sie anschliessend mit dem angezeigten Code."
+                             "Your account requires a second factor. Scan the QR code with an authenticator app (e.g. Microsoft Authenticator, Google Authenticator) or enter the key manually. Then confirm with the code it shows."]
+   :totp-setup-qr-code-alt ["QR-Code für die Authenticator-App"
+                            "QR code for the authenticator app"]
+   :totp-setup-secret-label ["Schlüssel für die manuelle Eingabe"
+                             "Key for manual entry"]
+   :totp-setup-submit-label ["Einrichten und anmelden"
+                             "Set up and log in"]
+
    :forgot-password-label ["Passwort vergessen?"
                            "Forgot password?"]
    :forgot-password-txt ["Erhalten Sie einen Link per E-Mail, um das Passwort zurückzusetzen."

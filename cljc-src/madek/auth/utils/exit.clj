@@ -12,7 +12,7 @@
 (defn exit
   ([] (exit 0))
   ([status]
-   (info 'exit [status] @options*)
+   (info 'exit [status] (select-keys @options* [:dev-mode :pid-file]))
    (if (:dev-mode @options*)
      (info "ignoring exit in dev-mode")
      (System/exit status))))
@@ -22,7 +22,8 @@
     :default (some-> :pid-file env)]])
 
 (defn init [options]
-  (info 'init [options])
+  ; options contain secrets (db password, TOTP secret), log only what is used
+  (info 'init (select-keys options [:dev-mode :pid-file]))
   (reset! options* options)
   (when-let [pid-file (:pid-file options)]
     (info "PID_FILE" pid-file)
