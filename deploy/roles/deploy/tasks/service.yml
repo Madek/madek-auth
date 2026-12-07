@@ -1,8 +1,11 @@
-- name: TOTP enforcement requires a secret
+- name: check TOTP settings
   assert:
-    that: madek_auth_totp_secret | length > 0
-    fail_msg: madek_auth_totp_enforce_for_admins is set but madek_auth_totp_secret is empty
-  when: madek_auth_totp_enforce_for_admins | bool
+    that:
+      - madek_auth_totp_required_for in ['none', 'admins', 'all']
+      - madek_auth_totp_required_for == 'none' or madek_auth_totp_secret | length > 0
+    fail_msg: >-
+      madek_auth_totp_required_for must be none, admins or all, and anything
+      but none needs madek_auth_totp_secret
 
 - name: install TOTP environment (contains a secret)
   template:

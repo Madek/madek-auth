@@ -14,8 +14,8 @@ scripts:
       source $DATALAYER_DIR/cider-ci/bin/pg_env_set
       mkdir -p tmp
       PGDATABASE=${DATABASE} \
-        TOTP_SECRET=ci-totp-secret \
-        TOTP_ENFORCE_FOR_ADMINS=true \
+        TOTP_SECRET=${TOTP_SECRET:-ci-totp-secret} \
+        TOTP_REQUIRED_FOR=${TOTP_REQUIRED_FOR:-all} \
         java -jar madek-auth.jar server \
           --http-server-port ${MADEK_AUTH_HTTP_PORT} \
           --pid-file tmp/pid

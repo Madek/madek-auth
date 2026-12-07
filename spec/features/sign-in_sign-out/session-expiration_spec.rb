@@ -19,6 +19,8 @@ feature 'Sesssion expiration'  do
     click_on 'Weiter'
     fill_in :password, with: @user.password
     click_on 'Anmelden'
+    complete_totp_setup_if_required_for_all
+    expect(page).to have_current_path('/auth/info', ignore_query: true)
     # we are on the supplied return-to path:
     uri = Addressable::URI.parse(current_url)
     expect(uri.path).to be== '/auth/info'

@@ -12,7 +12,6 @@
    [madek.auth.db.core :refer [get-ds]]
    [madek.auth.http.session :refer [create-user-session-response]]
    [madek.auth.utils.core :refer [presence]]
-   [madek.auth.utils.yaml :as yaml]
    [next.jdbc :as jdbc]
    [taoensso.timbre :refer [debug error info warn]])
   (:import
@@ -40,26 +39,26 @@
   [[nil "--totp-secret TOTP_SECRET"
     "Secret the TOTP secrets are encrypted with; the same on all instances sharing a database"
     :default (some-> :totp-secret env presence)]
-   [nil "--totp-enforce-for-admins TOTP_ENFORCE_FOR_ADMINS"
-    "Require TOTP for admins signing in with a password, yaml boolean"
-    :default (or (some-> :totp-enforce-for-admins env yaml/parse) false)
-    :parse-fn yaml/parse
-    :validate [boolean? "Must parse to a boolean"]]])
+   [nil "--totp-required-for TOTP_REQUIRED_FOR"
+    "Who must use TOTP when signing in with a password: none, admins or all"
+    :default (or (some-> :totp-required-for env presence) "none")
+    :validate [#{"none" "admins" "all"} "Must be one of none, admins, all"]]])
 
 (defonce config* (atom nil))
 
 (defn- sha256 ^bytes [^String s]
   (.digest (MessageDigest/getInstance "SHA-256") (.getBytes s StandardCharsets/UTF_8)))
 
-(defn init [{secret :totp-secret enforce :totp-enforce-for-admins}]
-  (when (and enforce (not (presence secret)))
-    (throw (ex-info "--totp-enforce-for-admins requires --totp-secret" {})))
+(defn init [{secret :totp-secret required-for :totp-required-for
+             :or {required-for "none"}}]
+  (when (and (not= "none" required-for) (not (presence secret)))
+    (throw (ex-info "--totp-required-for requires --totp-secret" {})))
   (reset! config* (when (presence secret)
-                    {:enforce (boolean enforce)
+                    {:required-for (keyword required-for)
                      :encryption-key (sha256 (str "madek-totp-encryption:" secret))
                      :signing-key (sha256 (str "madek-totp-signing:" secret))}))
   (info "TOTP" (if @config*
-                 (str "configured, enforced for admins: " (:enforce @config*))
+                 (str "configured, required for: " required-for)
                  "not configured")))
 
 ;;; crypto ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
@@ -222,7 +221,10 @@
 ;;; sign-in steps ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
 (defn required? [user-id tx]
-  (boolean (and (:enforce @config*) (admin? user-id tx))))
+  (case (:required-for @config*)
+    :all true
+    :admins (boolean (admin? user-id tx))
+    false))
 
 (defn second-factor-response
   "Answer to a correct password when TOTP is required: ask for the code, or

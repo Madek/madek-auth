@@ -1,16 +1,6 @@
 require 'spec_helper'
-require 'openssl'
 
-# The auth service runs with TOTP_SECRET and TOTP_ENFORCE_FOR_ADMINS=true.
-
-def totp_code(secret_base32, step = Time.now.to_i / 30)
-  alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567'
-  bits = secret_base32.delete(' ').chars.map { |c| alphabet.index(c).to_s(2).rjust(5, '0') }.join
-  key = [bits[0, bits.length / 8 * 8]].pack('B*')
-  hmac = OpenSSL::HMAC.digest('SHA1', key, [step].pack('Q>'))
-  offset = hmac[-1].ord & 0x0f
-  format('%06d', (hmac[offset, 4].unpack1('N') & 0x7fffffff) % 1_000_000)
-end
+# totp_code, complete_totp_setup and TOTP_REQUIRED_FOR: spec/config/totp.rb
 
 def sign_in_with_password(user)
   visit '/auth/sign-in?return-to=%2Fauth%2Finfo'
@@ -45,10 +35,8 @@ end
 # sets up TOTP through the UI and returns the secret shown for manual entry
 def set_up_totp(user)
   sign_in_with_password(user)
-  expect(page).to have_content 'Zweiten Faktor einrichten'
   expect(page).to have_css 'img.totp-qr-code'
-  secret = find('code.totp-secret').text
-  submit_code(totp_code(secret), button: 'Einrichten und anmelden')
+  secret = complete_totp_setup
   expect_signed_in
   secret
 end
@@ -117,10 +105,17 @@ feature 'Sign in with password and TOTP second factor' do
       @user = FactoryBot.create :user
     end
 
-    scenario 'signs in with the password only' do
-      sign_in_with_password(@user)
-      expect_signed_in
-      expect(UserTotp.find_by(user_id: @user.id)).to be_nil
+    if TOTP_REQUIRED_FOR == 'all'
+      scenario 'has to set up TOTP too (TOTP_REQUIRED_FOR=all)' do
+        set_up_totp(@user)
+        expect(UserTotp.find_by(user_id: @user.id).confirmed_at).to be
+      end
+    else
+      scenario 'signs in with the password only (TOTP_REQUIRED_FOR=admins)' do
+        sign_in_with_password(@user)
+        expect_signed_in
+        expect(UserTotp.find_by(user_id: @user.id)).to be_nil
+      end
     end
   end
 end

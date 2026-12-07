@@ -10,6 +10,7 @@ require 'rspec'
 require 'config/rails'
 require 'config/database'
 require 'config/browser'
+require 'config/totp'
 
 
 $logger = logger = Logger.new(STDOUT)
