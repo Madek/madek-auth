@@ -31,8 +31,7 @@
   (totp/init options)
   ;(init-shutdown options)
   (db/init options)
-  (settings/init)
-  ;(settings/init)
+  (settings/init options)
   (init-http options))
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
@@ -42,6 +41,7 @@
    [["-h" "--help"]]
    exit/pid-file-options
    db/cli-options
+   settings/cli-options
    state/cli-options
    totp/cli-options
    http-server/cli-options))

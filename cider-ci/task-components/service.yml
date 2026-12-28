@@ -16,6 +16,7 @@ scripts:
       PGDATABASE=${DATABASE} \
         TOTP_SECRET=${TOTP_SECRET:-ci-totp-secret} \
         TOTP_REQUIRED_FOR=${TOTP_REQUIRED_FOR:-all} \
+        SETTINGS_FILE=spec/config/settings.local.yml \
         java -jar madek-auth.jar server \
           --http-server-port ${MADEK_AUTH_HTTP_PORT} \
           --pid-file tmp/pid

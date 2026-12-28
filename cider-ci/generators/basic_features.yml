@@ -11,6 +11,69 @@
   environment_variables:
     RSPEC_NAME: "./spec/features/basic_spec.rb:10"
     RSPEC_TEST: "./spec/features/basic_spec.rb[1:2]"
+"./spec/features/page-settings_spec.rb[1:1]":
+  name: "./spec/features/page-settings_spec.rb[1:1]"
+  description: The settings in the pages of the service of /auth/sign-in are the public
+    ones only, without a session
+  environment_variables:
+    RSPEC_NAME: "./spec/features/page-settings_spec.rb:35"
+    RSPEC_TEST: "./spec/features/page-settings_spec.rb[1:1]"
+"./spec/features/page-settings_spec.rb[1:2]":
+  name: "./spec/features/page-settings_spec.rb[1:2]"
+  description: The settings in the pages of the service of /auth/sign-in contain nothing
+    of the settings file of the instance
+  environment_variables:
+    RSPEC_NAME: "./spec/features/page-settings_spec.rb:41"
+    RSPEC_TEST: "./spec/features/page-settings_spec.rb[1:2]"
+"./spec/features/page-settings_spec.rb[1:3]":
+  name: "./spec/features/page-settings_spec.rb[1:3]"
+  description: The settings in the pages of the service of /auth/info are the public
+    ones only, without a session
+  environment_variables:
+    RSPEC_NAME: "./spec/features/page-settings_spec.rb:35"
+    RSPEC_TEST: "./spec/features/page-settings_spec.rb[1:3]"
+"./spec/features/page-settings_spec.rb[1:4]":
+  name: "./spec/features/page-settings_spec.rb[1:4]"
+  description: The settings in the pages of the service of /auth/info contain nothing
+    of the settings file of the instance
+  environment_variables:
+    RSPEC_NAME: "./spec/features/page-settings_spec.rb:41"
+    RSPEC_TEST: "./spec/features/page-settings_spec.rb[1:4]"
+"./spec/features/page-settings_spec.rb[1:5]":
+  name: "./spec/features/page-settings_spec.rb[1:5]"
+  description: The settings in the pages of the service of /auth are the public ones
+    only, without a session
+  environment_variables:
+    RSPEC_NAME: "./spec/features/page-settings_spec.rb:35"
+    RSPEC_TEST: "./spec/features/page-settings_spec.rb[1:5]"
+"./spec/features/page-settings_spec.rb[1:6]":
+  name: "./spec/features/page-settings_spec.rb[1:6]"
+  description: The settings in the pages of the service of /auth contain nothing of
+    the settings file of the instance
+  environment_variables:
+    RSPEC_NAME: "./spec/features/page-settings_spec.rb:41"
+    RSPEC_TEST: "./spec/features/page-settings_spec.rb[1:6]"
+"./spec/features/page-settings_spec.rb[1:7]":
+  name: "./spec/features/page-settings_spec.rb[1:7]"
+  description: The settings in the pages of the service of /auth/no-such-page are
+    the public ones only, without a session
+  environment_variables:
+    RSPEC_NAME: "./spec/features/page-settings_spec.rb:35"
+    RSPEC_TEST: "./spec/features/page-settings_spec.rb[1:7]"
+"./spec/features/page-settings_spec.rb[1:8]":
+  name: "./spec/features/page-settings_spec.rb[1:8]"
+  description: The settings in the pages of the service of /auth/no-such-page contain
+    nothing of the settings file of the instance
+  environment_variables:
+    RSPEC_NAME: "./spec/features/page-settings_spec.rb:41"
+    RSPEC_TEST: "./spec/features/page-settings_spec.rb[1:8]"
+"./spec/features/page-settings_spec.rb[1:9]":
+  name: "./spec/features/page-settings_spec.rb[1:9]"
+  description: 'The settings in the pages of the service are what the frontend shows:
+    locale, titles and logo'
+  environment_variables:
+    RSPEC_NAME: "./spec/features/page-settings_spec.rb:52"
+    RSPEC_TEST: "./spec/features/page-settings_spec.rb[1:9]"
 "./spec/features/sign-in_sign-out/passwords/password-basic_spec.rb[1:1]":
   name: "./spec/features/sign-in_sign-out/passwords/password-basic_spec.rb[1:1]"
   description: Sign in /out with password Sign in with proper password works and is
@@ -50,6 +113,13 @@
   environment_variables:
     RSPEC_NAME: "./spec/features/sign-in_sign-out/passwords/password-expired_spec.rb:22"
     RSPEC_TEST: "./spec/features/sign-in_sign-out/passwords/password-expired_spec.rb[1:2]"
+"./spec/features/sign-in_sign-out/passwords/password-forgot_spec.rb[1:1]":
+  name: "./spec/features/sign-in_sign-out/passwords/password-forgot_spec.rb[1:1]"
+  description: Forgotten password the e-mail links to the address of the instance
+    given in the settings file
+  environment_variables:
+    RSPEC_NAME: "./spec/features/sign-in_sign-out/passwords/password-forgot_spec.rb:12"
+    RSPEC_TEST: "./spec/features/sign-in_sign-out/passwords/password-forgot_spec.rb[1:1]"
 "./spec/features/sign-in_sign-out/passwords/password-totp_spec.rb[1:1:1]":
   name: "./spec/features/sign-in_sign-out/passwords/password-totp_spec.rb[1:1:1]"
   description: Sign in with password and TOTP second factor an admin sets up TOTP

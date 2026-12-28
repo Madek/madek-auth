@@ -26,6 +26,11 @@
        (map #(str "/auth/public/js/" %))
        (map hiccup.page/include-js)))
 
+;; The settings that the page gets: what the frontend shows, all of it
+;; public. Everybody can read the source of the page, so nothing else of the
+;; settings of the request may go into it.
+(def PAGE_SETTINGS_KEYS [:default_locale :site_titles :brand_texts :brand_logo_url])
+
 (defn html-handler [{user :authenticated-entity
                      settings :settings
                      :as request}]
@@ -34,7 +39,8 @@
    :body (html5
           (head)
           [:body {:data-user (-> user json/to-json url/encode)
-                  :data-settings (-> settings json/to-json url/encode)}
+                  :data-settings (-> settings (select-keys PAGE_SETTINGS_KEYS)
+                                     json/to-json url/encode)}
            [:div#app {:class "full-height-container"}
             [:div.loading-screen.show-after-400ms
              [:h1 "Madek Authentication Service"]

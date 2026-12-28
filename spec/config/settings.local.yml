@@ -1,0 +1,20 @@
+# Stands in for the settings file of an instance when the specs run: the
+# service is started with SETTINGS_FILE pointing here. The values are made up.
+# They are in the places where a real file has secrets, so that a spec can
+# look for them in what the service hands out.
+#
+# madek_external_base_url is the one value the service uses: its e-mails link
+# to this address.
+madek_external_base_url: https://settings-file.madek.example
+madek_master_secret: spec-master-secret-not-for-the-page
+zhdk_agw_api_key: spec-agw-api-key-not-for-the-page
+zencoder_api_key: spec-zencoder-api-key-not-for-the-page
+default_storage_dir: /spec/storage/not-for-the-page
+database:
+  adapter: postgresql
+  user: spec-database-user-not-for-the-page
+  password: spec-database-password-not-for-the-page
+services:
+  api:
+    http:
+      host: spec-api-host-not-for-the-page
