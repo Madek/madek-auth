@@ -2,7 +2,8 @@
   (:require
    [honey.sql :refer [format] :rename {format sql-format}]
    [honey.sql.helpers :as sql]
-   [madek.auth.resources.sign-in.auth-systems.sql :refer [auth-systems-query]]
+   [madek.auth.resources.sign-in.auth-systems.sql :refer [auth-systems-query
+                                                          public-data]]
    [next.jdbc :as jdbc]
    [taoensso.timbre :refer [debug error info spy warn]]))
 
@@ -23,4 +24,4 @@
 
 (defn handler [{{email-or-login :email-or-login} :params tx :tx :as request}]
   (let [auth-system (password-auth-system! email-or-login tx)]
-    {:body auth-system :status 200}))
+    {:body (public-data auth-system) :status 200}))

@@ -3,7 +3,8 @@
    [clojure.string :refer [trim]]
    [honey.sql :refer [format] :rename {format sql-format}]
    [honey.sql.helpers :as sql]
-   [madek.auth.resources.sign-in.auth-systems.sql :refer [auth-systems-query]]
+   [madek.auth.resources.sign-in.auth-systems.sql :refer [auth-systems-query
+                                                          public-data]]
    [next.jdbc :as jdbc]
    [taoensso.timbre :refer [debug error info spy warn]]))
 
@@ -14,5 +15,7 @@
       (#(jdbc/execute! tx %))))
 
 (defn handler [{{email-or-login :email-or-login} :params tx :tx :as request}]
-  {:body (auth-systems (some-> email-or-login trim) tx)
+  {:body (->> (auth-systems (some-> email-or-login trim) tx)
+              (map public-data)
+              distinct)
    :status 200})

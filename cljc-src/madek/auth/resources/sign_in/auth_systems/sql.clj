@@ -68,6 +68,16 @@
                         [:= :auth_systems.id "password"]]])
       (sql/order-by [:priority :desc])))
 
+;; A row of auth-systems-query holds the authentication system and the user
+;; that matched the name. The handlers need both. The sign-in pages need the
+;; system only, and whoever asks is not signed in: the answers get what
+;; public-data keeps, never the row.
+(def PUBLIC_KEYS
+  [:auth_system_id :auth_system_name :auth_system_type :auth_system_url])
+
+(defn public-data [row]
+  (select-keys row PUBLIC_KEYS))
+
 (comment
   (-> "matus.kmit@zhdk.ch"
       auth-systems-query
