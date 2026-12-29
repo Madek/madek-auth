@@ -63,6 +63,29 @@
                  (map (fn [[k v]] [(keyword k) (yaml/parse-string v)]))
                  (into {}))))))
 
+;; The handlers take single values from the JSON body of a request: a
+;; password, a code, a token, an address. They pass them on to the database
+;; layer, and there the type of a value decides how it is used. So the type is
+;; settled here, before any handler runs: the body is an object of texts,
+;; numbers, booleans and nulls. Everything else is answered with 422.
+
+(defn- plain-value? [v]
+  (or (nil? v) (string? v) (number? v) (boolean? v)))
+
+(defn- plain-body? [body]
+  (if (coll? body)
+    (and (map? body) (every? plain-value? (vals body)))
+    true)) ; no body, or one that is not JSON and stays unread
+
+(defn wrap-plain-body [handler]
+  (fn [request]
+    (when-not (plain-body? (:body request))
+      (throw (ex-info "The body of the request holds a value that is not a single value."
+                      {:status 422
+                       :body {:message (str "Invalid body: an object with a text, a number, "
+                                            "true, false or null for each value is required.")}})))
+    (handler request)))
+
 (defn wrap-exception [handler]
   (fn [request]
     (try
@@ -88,6 +111,7 @@
    wrap-json-response
    spa/wrap
    session/wrap
+   wrap-plain-body
    (wrap-json-body {:keywords? true})
    settings/wrap
    db/wrap-tx
