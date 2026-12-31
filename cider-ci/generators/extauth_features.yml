@@ -1,4 +1,47 @@
 ---
+"./spec/features/sign-in_sign-out/external-auth_protected-key_spec.rb[1:1]":
+  name: "./spec/features/sign-in_sign-out/external-auth_protected-key_spec.rb[1:1]"
+  description: Sign in via ext auth, private key protected by a passphrase the stored
+    key is really protected
+  environment_variables:
+    RSPEC_NAME: "./spec/features/sign-in_sign-out/external-auth_protected-key_spec.rb:95"
+    RSPEC_TEST: "./spec/features/sign-in_sign-out/external-auth_protected-key_spec.rb[1:1]"
+"./spec/features/sign-in_sign-out/external-auth_protected-key_spec.rb[1:2]":
+  name: "./spec/features/sign-in_sign-out/external-auth_protected-key_spec.rb[1:2]"
+  description: Sign in via ext auth, private key protected by a passphrase sign-in
+    with a protected key (PKCS#8) and its passphrase
+  environment_variables:
+    RSPEC_NAME: "./spec/features/sign-in_sign-out/external-auth_protected-key_spec.rb:102"
+    RSPEC_TEST: "./spec/features/sign-in_sign-out/external-auth_protected-key_spec.rb[1:2]"
+"./spec/features/sign-in_sign-out/external-auth_protected-key_spec.rb[1:3]":
+  name: "./spec/features/sign-in_sign-out/external-auth_protected-key_spec.rb[1:3]"
+  description: Sign in via ext auth, private key protected by a passphrase sign-in
+    with a protected key in the older form of OpenSSL
+  environment_variables:
+    RSPEC_NAME: "./spec/features/sign-in_sign-out/external-auth_protected-key_spec.rb:110"
+    RSPEC_TEST: "./spec/features/sign-in_sign-out/external-auth_protected-key_spec.rb[1:3]"
+"./spec/features/sign-in_sign-out/external-auth_protected-key_spec.rb[1:4]":
+  name: "./spec/features/sign-in_sign-out/external-auth_protected-key_spec.rb[1:4]"
+  description: Sign in via ext auth, private key protected by a passphrase a key without
+    protection keeps working when a passphrase is configured for its authentication
+    system
+  environment_variables:
+    RSPEC_NAME: "./spec/features/sign-in_sign-out/external-auth_protected-key_spec.rb:118"
+    RSPEC_TEST: "./spec/features/sign-in_sign-out/external-auth_protected-key_spec.rb[1:4]"
+"./spec/features/sign-in_sign-out/external-auth_protected-key_spec.rb[1:5]":
+  name: "./spec/features/sign-in_sign-out/external-auth_protected-key_spec.rb[1:5]"
+  description: Sign in via ext auth, private key protected by a passphrase no sign-in
+    with a protected key and no passphrase for it
+  environment_variables:
+    RSPEC_NAME: "./spec/features/sign-in_sign-out/external-auth_protected-key_spec.rb:125"
+    RSPEC_TEST: "./spec/features/sign-in_sign-out/external-auth_protected-key_spec.rb[1:5]"
+"./spec/features/sign-in_sign-out/external-auth_protected-key_spec.rb[1:6]":
+  name: "./spec/features/sign-in_sign-out/external-auth_protected-key_spec.rb[1:6]"
+  description: Sign in via ext auth, private key protected by a passphrase no sign-in
+    with a protected key and another passphrase
+  environment_variables:
+    RSPEC_NAME: "./spec/features/sign-in_sign-out/external-auth_protected-key_spec.rb:134"
+    RSPEC_TEST: "./spec/features/sign-in_sign-out/external-auth_protected-key_spec.rb[1:6]"
 "./spec/features/sign-in_sign-out/external-auth_spec.rb[1:1]":
   name: "./spec/features/sign-in_sign-out/external-auth_spec.rb[1:1]"
   description: Sign in / sign out via ext auth Successfull sign-in

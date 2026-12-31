@@ -19,6 +19,7 @@ scripts:
         SETTINGS_FILE=spec/config/settings.local.yml \
         java -jar madek-auth.jar server \
           --http-server-port ${MADEK_AUTH_HTTP_PORT} \
+          --passwords-path spec/config/key-passphrases.yml \
           --pid-file tmp/pid
 
     start_when:

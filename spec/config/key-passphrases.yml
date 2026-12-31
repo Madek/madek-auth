@@ -1,0 +1,5 @@
+# Passphrases for the private keys of authentication systems, by the id of the
+# authentication system. The service under test is started with
+# --passwords-path pointing to this file, see
+# spec/features/sign-in_sign-out/external-auth_protected-key_spec.rb.
+ext-test-auth-sys-protected: "a passphrase that only the specs use"

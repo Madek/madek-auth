@@ -14,14 +14,26 @@ To generate a key pair:
 
 ### Passphrase Protected Keys
 
-Optionally protecd the private key with a password:
+The private key of an authentication system can be stored protected by a
+passphrase. The database, its backups and its copies then hold the key in
+encrypted form only, and only the auth service can use it:
 
-    openssl ec -in tmp/key.pem -out key-protected.pem -aes256 -passin 'pass:MYSECRET'
+    openssl pkcs8 -topk8 -v2 aes-256-cbc -iter 600000 \
+      -in tmp/key.pem -out tmp/key-protected.pem -passout 'pass:MYSECRET'
 
+The server takes the passphrases from a YAML file, option `--passwords-path`
+(or the environment variable `PASSWORDS_PATH`): pairs of key and passphrase,
+where the key is **equal to the id** of the authentication system. Use a long
+random passphrase. A private key without protection is used as it is, also
+when a passphrase is configured for its authentication system.
 
-The server takes an optional argument '--passwords-path' to a YAML encode file
-with pairs of key and password. The key must be **equal to id** of the
-authentication-system.
+The older form of OpenSSL (`openssl ec -aes256 ... -passout`, a key with
+`Proc-Type: 4,ENCRYPTED`) is read too, but it derives its key from the
+passphrase with a single round of MD5.
+
+The deploy role installs the file from the inventory variable
+`madek_auth_key_passphrases` and hands it to the service as a systemd
+credential.
 
 
 
