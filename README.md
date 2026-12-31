@@ -32,8 +32,7 @@ The older form of OpenSSL (`openssl ec -aes256 ... -passout`, a key with
 passphrase with a single round of MD5.
 
 The deploy role installs the file from the inventory variable
-`madek_auth_key_passphrases` and hands it to the service as a systemd
-credential.
+`madek_auth_key_passphrases`, readable for root and the auth service only.
 
 
 

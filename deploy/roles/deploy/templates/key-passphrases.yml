@@ -1,0 +1,4 @@
+# Managed with ansible
+# Passphrases of the private keys of authentication systems, by the id of the
+# authentication system.
+{{ madek_auth_key_passphrases | to_nice_yaml }}

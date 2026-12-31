@@ -15,6 +15,23 @@
     group: root
     mode: 0600
 
+- name: check the passphrases of private keys
+  assert:
+    that:
+      - madek_auth_key_passphrases is mapping
+    fail_msg: >-
+      madek_auth_key_passphrases must be a mapping of authentication system
+      ids to passphrases
+
+# readable for root and for the auth service, which reads the file itself
+- name: install the passphrases of protected private keys (secrets)
+  template:
+    src: key-passphrases.yml
+    dest: /etc/madek/auth-key-passphrases.yml
+    owner: root
+    group: "{{ madek_auth_user }}"
+    mode: 0640
+
 - name: install service from template
   template:
     src: madek-auth.service

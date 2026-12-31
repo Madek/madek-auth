@@ -9,3 +9,12 @@ madek_auth_service_xmx: 256
 # anything but none needs the secret.
 madek_auth_totp_secret: ""
 madek_auth_totp_required_for: none
+
+# Passphrases of the private keys of authentication systems, by the id of the
+# authentication system. A private key (auth_systems.internal_private_key) can
+# be stored protected by a passphrase; the database, its backups and its copies
+# then hold it in encrypted form only. The passphrases go into a file that only
+# root and the auth service can read.
+# Hosts that are restored from the database of another host need the same
+# passphrases as that host.
+madek_auth_key_passphrases: {}
